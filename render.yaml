@@ -1,0 +1,23 @@
+# Render Blueprint — Dashboard → New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: daddys-martabak
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_PASSWORD
+        sync: false          # you type this in the Render dashboard
+      - key: SESSION_SECRET
+        generateValue: true  # Render creates a long random value
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: item-photos

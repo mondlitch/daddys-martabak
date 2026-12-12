@@ -214,3 +214,9 @@ svg.ic.sm{width:18px!important;height:18px!important;max-width:18px;max-height:1
 .steps svg.ic{width:56px!important;height:56px!important;max-width:56px;max-height:56px}
 .empty svg.ic{width:72px!important;height:72px!important;max-width:72px;max-height:72px}
 .steps .ic,.cat .ic,.card .pic .ic,.empty .ic{stroke-width:1.6}
+
+/* ---- v7: sold out items (live backend) ---- */
+.card.soldout .pic{filter:grayscale(.9);opacity:.75}
+.card.soldout h3,.card.soldout .price{color:#8a8580}
+.badge.sold-badge{background:#4a4540}
+.add:disabled{background:#d8d2ca;color:#6b6259;cursor:not-allowed;padding:.55rem 1rem}

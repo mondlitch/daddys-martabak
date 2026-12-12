@@ -1,0 +1,20 @@
+{
+  "name": "daddys-martabak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daddy's Martabak storefront + simple admin portal (Express + Supabase, local JSON fallback)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}

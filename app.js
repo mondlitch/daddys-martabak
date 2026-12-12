@@ -1,5 +1,27 @@
 (function(){
-  var S=window.SITE,MENU=window.MENU,CATS=window.CATEGORIES;
+  // Live data: if the Node backend is running, /api/menu returns the database menu.
+  // On static hosting (GitHub Pages) that request fails and we silently use menu-data.js.
+  function boot(){
+    var done=false,finish=function(d){if(done)return;done=true;start(d)};
+    if(!/^https?:/.test(location.protocol)||!window.fetch){finish(null);return}
+    var ctrl=window.AbortController?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl)ctrl.abort();finish(null)},2500);
+    fetch("api/menu",{cache:"no-store",signal:ctrl?ctrl.signal:undefined,headers:{"Accept":"application/json"}})
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(d){clearTimeout(timer);finish(d&&Array.isArray(d.items)?d:null)})
+      .catch(function(){clearTimeout(timer);finish(null)});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+
+  function start(live){
+  var S=Object.assign({},window.SITE),MENU=(window.MENU||[]).slice(),CATS=window.CATEGORIES;
+  if(live){
+    MENU=live.items.map(function(i){return {id:i.id,cat:i.cat,icon:i.icon,img:i.img||"",name:i.name,price:Number(i.price)||0,desc:i.desc||"",tag:i.tag||"",available:i.available!==false}});
+    var ls=live.settings||{};
+    ["announcement","whatsapp","hours","pickupNote"].forEach(function(k){if(ls[k]!=null&&ls[k]!=="")S[k]=ls[k]});
+    if(ls.minPreorderDays!=null)S.minPreorderDays=Number(ls.minPreorderDays);
+  }
+  var minDays=S.minPreorderDays!=null&&!isNaN(S.minPreorderDays)?S.minPreorderDays:7;
   var $=function(id){return document.getElementById(id)};
   var cart={};try{cart=JSON.parse(localStorage.getItem("dm_cart")||"{}")}catch(e){}
   var money=function(n){return "$"+n.toFixed(2)};
@@ -22,12 +44,15 @@
     var items=MENU.filter(function(m){return filter==="all"||m.cat===filter});
     $("menuGrid").innerHTML=items.map(function(m){
       var pic=m.img?'<img src="'+esc(m.img)+'" alt="'+esc(m.name)+'" loading="lazy" width="720" height="720">':icon((m.icon||"manis")+"-art","",120);
-      return '<article class="card"><div class="pic">'+pic+(m.tag?'<span class="badge">'+esc(m.tag)+'</span>':'')+'</div><div class="body"><h3>'+esc(m.name)+'</h3><p>'+esc(m.desc)+'</p><div class="row"><span class="price">'+money(m.price)+'<small>example</small></span><button class="add" data-id="'+m.id+'">'+icon("plus","line",16)+'Add</button></div></div></article>'}).join("")||"<p>No items.</p>";
-    document.querySelectorAll(".add").forEach(function(b){b.onclick=function(){add(b.dataset.id);b.classList.add("done");b.innerHTML=icon("check","line",16)+"Added";setTimeout(function(){b.classList.remove("done");b.innerHTML=icon("plus","line",16)+"Add"},1100)}});
+      var sold=m.available===false;
+      var badge=sold?'<span class="badge sold-badge">Sold out</span>':(m.tag?'<span class="badge">'+esc(m.tag)+'</span>':'');
+      var btn=sold?'<button class="add" disabled aria-disabled="true">Sold out</button>':'<button class="add" data-id="'+esc(m.id)+'">'+icon("plus","line",16)+'Add</button>';
+      return '<article class="card'+(sold?' soldout':'')+'"><div class="pic">'+pic+badge+'</div><div class="body"><h3>'+esc(m.name)+'</h3><p>'+esc(m.desc)+'</p><div class="row"><span class="price">'+money(m.price)+(live?'':'<small>example</small>')+'</span>'+btn+'</div></div></article>'}).join("")||"<p>No items.</p>";
+    document.querySelectorAll(".add[data-id]").forEach(function(b){b.onclick=function(){add(b.dataset.id);b.classList.add("done");b.innerHTML=icon("check","line",16)+"Added";setTimeout(function(){b.classList.remove("done");b.innerHTML=icon("plus","line",16)+"Add"},1100)}});
   }
   function save(){localStorage.setItem("dm_cart",JSON.stringify(cart));renderCart()}
   function add(id){cart[id]=(cart[id]||0)+1;save();var b=$("openCart");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
-  function lines(){return Object.keys(cart).map(function(id){var m=MENU.filter(function(x){return x.id===id})[0];return m?{m:m,q:cart[id]}:null}).filter(Boolean)}
+  function lines(){return Object.keys(cart).map(function(id){var m=MENU.filter(function(x){return x.id===id})[0];return m&&m.available!==false?{m:m,q:cart[id]}:null}).filter(Boolean)}
   function total(){return lines().reduce(function(s,l){return s+l.m.price*l.q},0)}
   function count(){return lines().reduce(function(s,l){return s+l.q},0)}
   function renderCart(){
@@ -45,7 +70,7 @@
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeCart()});
 
   var dateEl=$("custDate");
-  var minD=new Date(); minD.setDate(minD.getDate()+7);
+  var minD=new Date(); minD.setDate(minD.getDate()+minDays);
   var pad=function(n){return (n<10?"0":"")+n};
   dateEl.min=minD.getFullYear()+"-"+pad(minD.getMonth()+1)+"-"+pad(minD.getDate());
   function fmtDate(v){var p=v.split("-");if(p.length!==3)return v;var d=new Date(+p[0],+p[1]-1,+p[2]);return d.toLocaleDateString("en-NZ",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
@@ -68,11 +93,13 @@
 
   $("steps").innerHTML=window.HOW_TO_ORDER.map(function(s){return "<li>"+icon(s.icon,s.icon==="ig"?"line":"","56")+"<h3>"+esc(s.title)+"</h3><p>"+esc(s.text)+"</p></li>"}).join("");
   $("faqList").innerHTML=window.FAQ.map(function(f){return "<details><summary>"+esc(f[0])+"</summary><p>"+esc(f[1])+"</p></details>"}).join("");
-  $("footLoc").innerHTML=esc(S.location)+(S.hours?"<br>"+esc(S.hours):"");
+  $("footLoc").innerHTML=esc(S.location)+(S.hours?"<br>"+esc(S.hours):"")+(S.pickupNote?"<br>"+esc(S.pickupNote):"");
   var c='<a href="'+S.instagram+'" target="_blank" rel="noopener">'+icon("ig","line")+'Instagram '+esc(S.instagramHandle)+'</a><a href="'+S.facebook+'" target="_blank" rel="noopener">'+icon("fb","line")+'Facebook</a>';
   if(S.whatsapp)c+='<a href="https://wa.me/'+esc(S.whatsapp)+'" target="_blank" rel="noopener">'+icon("wa","line")+'WhatsApp</a>';
   if(S.email)c+='<a href="mailto:'+esc(S.email)+'">'+esc(S.email)+'</a>';
   if(S.phone)c+='<a href="tel:'+esc(S.phone.replace(/\s/g,""))+'">'+esc(S.phone)+'</a>';
   $("contactList").innerHTML=c;
+  if(minDays!==7){var lab=dateEl.closest("label");if(lab&&lab.firstChild&&lab.firstChild.nodeType===3)lab.firstChild.textContent="Preferred date ("+minDays+"+ days ahead) "}
   renderMenu();renderCart();
+  }
 })();
