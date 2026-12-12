@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daddy's Martabak — Authentic Indonesian Martabak in Christchurch, NZ</title>
+<meta name="description" content="Authentic Indonesian martabak manis & martabak telur, made fresh in Christchurch, New Zealand. Order via Instagram.">
+<meta name="theme-color" content="#1f1b18">
+<meta property="og:title" content="Daddy's Martabak">
+<meta property="og:description" content="Authentic Indonesian martabak, made fresh in Christchurch, NZ.">
+<meta property="og:image" content="assets/logo.jpg">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="announce" id="announce"></div>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Daddy's Martabak home">
+    <img src="assets/logo.jpg" alt="Daddy's Martabak logo" class="brand-logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'brand-text',textContent:'Daddy\'s Martabak'}))">
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#top">Home</a><a href="#types">By Type</a><a href="#menu">Menu</a><a href="#how">How to Order</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="cart-btn" id="openCart" aria-label="Open order">🛒 <span id="cartCount">0</span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">🇮🇩 Indonesian street food · 🇳🇿 Christchurch</p>
+      <h1>Hot, fresh <span class="script">martabak</span><br>made like back home.</h1>
+      <p class="lead" id="tagline"></p>
+      <div class="hero-cta">
+        <a class="btn" href="#menu">See the menu</a>
+        <a class="btn ghost" id="igHero" target="_blank" rel="noopener">Order on Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="types">
+    <h2>By Type</h2>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <section class="section alt" id="menu">
+    <h2>Menu</h2>
+    <p class="note">Prices are examples — see <code>menu-data.js</code>. Final prices confirmed when you order.</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="menuGrid"></div>
+  </section>
+
+  <section class="section" id="how">
+    <h2>How to Order</h2>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section class="section alt about">
+    <h2>About Daddy's Martabak</h2>
+    <p>We bring the flavours of Indonesian martabak to Christchurch — sweet <strong>martabak manis</strong> with fluffy, caramelised edges and loaded fillings, and crispy savoury <strong>martabak telur</strong> packed with egg, beef and vegetables. Cooked fresh to order.</p>
+    <p>Follow <a id="igAbout" target="_blank" rel="noopener"></a> for new flavours, pop-ups and updates.</p>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>FAQ</h2>
+    <div id="faqList"></div>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="foot-grid">
+    <div><strong class="script big">Daddy's Martabak</strong><p id="footLoc"></p></div>
+    <div><h3>Links</h3><a href="#menu">Menu</a><a href="#how">How to Order</a><a href="#faq">FAQ</a></div>
+    <div><h3>Contact</h3><div id="contactList"></div></div>
+  </div>
+  <p class="copy">© <span id="yr"></span> Daddy's Martabak · Prices in NZD</p>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head"><h3>Your order</h3><button id="closeCart" aria-label="Close">✕</button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Estimated total</span><strong id="cartTotal">$0.00</strong></div>
+    <label class="field">Your name <input id="custName" placeholder="Name"></label>
+    <label class="field">Pickup / delivery notes <textarea id="custNote" rows="2" placeholder="Day, time, notes"></textarea></label>
+    <button class="btn full" id="sendIG">Send order on Instagram</button>
+    <a class="btn ghost full" id="sendWA" target="_blank" rel="noopener" hidden>Send on WhatsApp</a>
+    <p class="note small" id="copyMsg"></p>
+  </div>
+</aside>
+<script src="menu-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
