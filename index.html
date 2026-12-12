@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -67,6 +67,13 @@
       <path d="M8.8 8V6.4a3.2 3.2 0 0 1 6.4 0V8"/>
       <circle style="fill:var(--dot,#1f1b18);stroke:none" cx="9.8" cy="13" r=".85"/><circle style="fill:var(--dot,#1f1b18);stroke:none" cx="14.2" cy="13" r=".85"/><circle style="fill:var(--dot,#1f1b18);stroke:none" cx="12" cy="15.4" r=".85"/>
     </symbol>
+    <symbol id="i-indo" viewBox="0 0 24 24">
+      <path d="M9 4.5h6v2.2H9z" style="fill:var(--red)"/>
+      <rect x="8.3" y="6.7" width="7.4" height="9" rx="1.6" style="fill:var(--gold)"/>
+      <path d="M9.3 10h5.4v4.2a1 1 0 0 1-1 1h-3.4a1 1 0 0 1-1-1z" style="fill:var(--red)" stroke="none"/>
+      <path d="M3 13.5h18l-1.6 6.2a1.2 1.2 0 0 1-1.2.9H5.8a1.2 1.2 0 0 1-1.2-.9z" style="fill:var(--gold-d)"/>
+      <path d="M2.5 12.5h19v1.8h-19z" style="fill:var(--gold)"/>
+    </symbol>
     <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c-.4 1.6.8 3.8 2.4 5.1 1.4 1.2 3 1.8 4 1.4l.7-1.3-2-1-.9.7c-.8-.4-1.6-1.2-2-2l.7-.9-1-2z"/></symbol>
     <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 21v-8h2.7l.5-3.2H14V7.7c0-1 .4-1.7 1.8-1.7h1.5V3.2C17 3.1 16 3 15 3c-2.5 0-4 1.5-4 4.1v2.7H8.3V13H11v8z"/></symbol>
@@ -83,7 +90,43 @@
         <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd56b"/><stop offset="1" stop-color="#e9a62a"/></linearGradient>
         <linearGradient id="g-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a02a"/><stop offset="1" stop-color="#b8781a"/></linearGradient>
         <linearGradient id="g-choc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b3d22"/><stop offset="1" stop-color="#43230f"/></linearGradient>
+    
+    <!-- Indonesian pantry: basket with sambal jar, tempeh block and kerupuk -->
+    <symbol id="i-indo-art" viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="g-basket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a13a"/><stop offset="1" stop-color="#a96c18"/></linearGradient>
+        <linearGradient id="g-jar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3d6" stop-opacity=".95"/><stop offset=".5" stop-color="#f6dcae" stop-opacity=".8"/><stop offset="1" stop-color="#e9c98e"/></linearGradient>
+        <linearGradient id="g-sambal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2452f"/><stop offset="1" stop-color="#a81f1c"/></linearGradient>
       </defs>
+      <ellipse cx="32" cy="58" rx="25" ry="3.5" fill="#000" fill-opacity=".12" stroke="none"/>
+      <!-- kerupuk crackers at back -->
+      <g stroke="#b8862c" stroke-width="1.4">
+        <ellipse cx="45" cy="22" rx="9" ry="8" fill="#fbe7b4" transform="rotate(-12 45 22)"/>
+        <ellipse cx="50" cy="27" rx="8.5" ry="7.5" fill="#f6d996" transform="rotate(14 50 27)"/>
+      </g>
+      <g fill="#d9a94a" stroke="none" opacity=".8"><circle cx="44" cy="21" r=".9"/><circle cx="48" cy="24" r=".8"/><circle cx="42" cy="25" r=".7"/><circle cx="52" cy="28" r=".8"/><circle cx="48" cy="30" r=".7"/></g>
+      <!-- tempeh block -->
+      <path d="M8 27 20 21l12 5-12 6z" fill="#fbf6e6"/>
+      <path d="M8 27v8l12 6v-9z" fill="#e6dcc2"/><path d="M32 26v8l-12 7v-9z" fill="#d8ccae"/>
+      <g fill="#c9bb98" stroke="none"><circle cx="15" cy="27" r=".8"/><circle cx="20" cy="25.5" r=".8"/><circle cx="24" cy="27.5" r=".8"/><circle cx="18" cy="29.5" r=".7"/></g>
+      <path d="M8 31.5 20 37" stroke="#b9ab88" stroke-width="1" opacity=".7"/>
+      <!-- sambal jar -->
+      <rect x="24" y="13" width="16" height="5" rx="1.6" fill="#c8202a" stroke="#6e1118" stroke-width="1.4"/>
+      <path d="M25 18h14v3h-14z" fill="#e8d3a6" stroke="#7a5a2a" stroke-width="1.2"/>
+      <path d="M23 22c0-1.5 1-2 2-2h14c1 0 2 .5 2 2v17c0 2.5-2 4-4 4H27c-2 0-4-1.5-4-4z" fill="url(#g-jar)" stroke="#7a5a2a" stroke-width="1.5"/>
+      <path d="M24.5 27h15v12.5c0 1.6-1.2 2.5-2.6 2.5H27.1c-1.4 0-2.6-.9-2.6-2.5z" fill="url(#g-sambal)" stroke="none"/>
+      <g stroke="none"><circle cx="28" cy="31" r="1" fill="#ffd27a"/><circle cx="34" cy="34" r="1" fill="#ffb347"/><circle cx="31" cy="38" r=".9" fill="#ffd27a"/><circle cx="36.5" cy="30" r=".8" fill="#8fbf4a"/></g>
+      <path d="M26.5 23.5v15" stroke="#fff" stroke-width="1.3" opacity=".7"/>
+      <!-- basket -->
+      <path d="M6 38h52l-4 17c-.3 1.4-1.5 2.3-3 2.3H13c-1.5 0-2.7-.9-3-2.3z" fill="url(#g-basket)" stroke="#5e3a0c" stroke-width="1.6"/>
+      <path d="M4 35.5h56v4.5H4z" rx="2" fill="#f2b632" stroke="#5e3a0c" stroke-width="1.6"/>
+      <g stroke="#7a4c10" stroke-width="1.1" opacity=".65" fill="none">
+        <path d="M9 44h46M10.5 49.5h43M12 54.5h40"/>
+        <path d="M16 40.5 14.5 57M24 40.5 23.5 57M32 40.5v16.5M40 40.5l.5 16.5M48 40.5l1.5 16.5"/>
+      </g>
+      <path d="M11 41.5c6 1.2 36 1.2 42 0" stroke="#ffe29a" stroke-width="1.2" fill="none" opacity=".8"/>
+    </symbol>
+  </defs>
       <ellipse cx="32" cy="54" rx="27" ry="4.5" fill="#000" fill-opacity=".12" stroke="none"/>
       <!-- lower folded layer -->
       <path d="M6 36 32 25l26 11-26 11z" style="fill:url(#g-gold)"/>
@@ -309,7 +352,7 @@
         <h2>Street food, Christchurch style</h2>
         <p><strong>Martabak manis</strong> (also called <em>terang bulan</em>) is a thick, fluffy pancake with a honeycomb of tiny pores, cooked in a heavy pan, brushed with butter and folded around chocolate, peanuts, cheese and condensed milk — then cut into thick squares.</p>
         <p><strong>Martabak telur</strong> is its savoury cousin: a crisp golden pastry packed with egg, spiced beef and scallions, served with <em>acar</em> (sweet-sour cucumber pickle) and a dipping sauce.</p>
-        <p>Follow <a id="igAbout" target="_blank" rel="noopener"></a> for new flavours and pop-ups.</p>
+        <p>Follow <a id="igAbout" target="_blank" rel="noopener"></a> for new flavours and pop-ups. We also stock Indonesian pantry and specialty items — look for <a href="#menu">Indonesian Items</a> on the menu.</p>
       </div>
       <aside class="brand-card">
         <img class="brand-card-logo" src="assets/logo-256.webp" width="256" height="256" alt="Daddy's Martabak logo" loading="lazy">
@@ -319,6 +362,7 @@
           <span><svg class="ic" aria-hidden="true" width="32" height="32"><use href="#i-manis"/></svg>Manis</span>
           <span><svg class="ic" aria-hidden="true" width="32" height="32"><use href="#i-telur"/></svg>Telur</span>
           <span><svg class="ic" aria-hidden="true" width="32" height="32"><use href="#i-dubai"/></svg>Specials</span>
+          <span><svg class="ic" aria-hidden="true" width="32" height="32"><use href="#i-indo"/></svg>Indo Items</span>
         </div>
       </aside>
     </div>
@@ -356,7 +400,7 @@
     <p class="note small" id="copyMsg" role="status"></p>
   </div>
 </aside>
-<script src="menu-data.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="menu-data.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
