@@ -19,7 +19,7 @@ window.SITE = {
   whatsapp: "",         // digits only, e.g. "64210000000"
   location: "Christchurch, New Zealand", // verified city only; add suburb / market / pickup point
   hours: "",            // e.g. "Fri–Sun 4pm–9pm"
-  announcement: "Cooked fresh to order — message us on Instagram to pre-order"
+  announcement: "Fresh Indonesian martabak in Christchurch — order via Instagram DM"
 };
 
 window.CATEGORIES = [
