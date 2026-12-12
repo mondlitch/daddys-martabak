@@ -10,11 +10,9 @@
 <meta property="og:description" content="Fresh martabak manis & martabak telur, made to order.">
 <meta property="og:image" content="assets/logo.jpg">
 <link rel="icon" href="assets/logo.jpg">
-<link rel="preload" as="image" href="assets/hero-wide.webp" media="(min-width:760px)">
-<link rel="preload" as="image" href="assets/hero-tall.webp" media="(max-width:759px)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -78,6 +76,158 @@
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+
+    <!-- ===== v4 detailed duotone illustrations (64x64) ===== -->
+    <symbol id="i-manis-art" viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd56b"/><stop offset="1" stop-color="#e9a62a"/></linearGradient>
+        <linearGradient id="g-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a02a"/><stop offset="1" stop-color="#b8781a"/></linearGradient>
+        <linearGradient id="g-choc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b3d22"/><stop offset="1" stop-color="#43230f"/></linearGradient>
+      </defs>
+      <ellipse cx="32" cy="54" rx="27" ry="4.5" fill="#000" fill-opacity=".12" stroke="none"/>
+      <!-- lower folded layer -->
+      <path d="M6 36 32 25l26 11-26 11z" style="fill:url(#g-gold)"/>
+      <path d="M6 36v8l26 11V44z" style="fill:url(#g-side)"/>
+      <path d="M58 36v8L32 55V44z" fill="#c9851f"/>
+      <!-- filling band -->
+      <path d="M6 33.5 32 22.5l26 11-26 11z" style="fill:url(#g-choc)" stroke="#3a1d0c"/>
+      <!-- top layer -->
+      <path d="M6 30 32 19l26 11-26 11z" style="fill:url(#g-gold)"/>
+      <path d="M6 30v4l26 11V41z" style="fill:url(#g-side)"/>
+      <path d="M58 30v4L32 45v-4z" fill="#c9851f"/>
+      <path d="M10 30 32 21l22 9-22 9z" fill="#ffe29a" fill-opacity=".55" stroke="none"/>
+      <!-- honeycomb pores -->
+      <g fill="#8a5512" fill-opacity=".75" stroke="none">
+        <circle cx="22" cy="30" r="1.5"/><circle cx="28" cy="27.6" r="1.7"/><circle cx="35" cy="27.4" r="1.5"/><circle cx="41" cy="30" r="1.4"/>
+        <circle cx="25" cy="33" r="1.6"/><circle cx="32" cy="31.5" r="2"/><circle cx="38.5" cy="33" r="1.5"/><circle cx="19" cy="32.5" r="1.1"/>
+        <circle cx="29" cy="36" r="1.5"/><circle cx="35.5" cy="36" r="1.6"/><circle cx="45" cy="32.5" r="1.1"/><circle cx="32" cy="39" r="1.1"/>
+      </g>
+      <!-- crushed peanuts -->
+      <g fill="#f3d8a0" stroke="#a8742a" stroke-width="1">
+        <ellipse cx="24" cy="28.5" rx="2.4" ry="1.6" transform="rotate(-20 24 28.5)"/>
+        <ellipse cx="39" cy="28.5" rx="2.4" ry="1.6" transform="rotate(25 39 28.5)"/>
+        <ellipse cx="33" cy="34" rx="2.3" ry="1.5" transform="rotate(10 33 34)"/>
+      </g>
+      <!-- grated cheese strands -->
+      <g stroke="#fff4c4" stroke-width="1.6" fill="none">
+        <path d="M20 31.5q3-2 6 0"/><path d="M36 25.5q3 1.5 6 .2"/><path d="M27 37.5q3-1.5 6 .3"/><path d="M41 34.5q2.5-1 4.5.4"/>
+      </g>
+      <!-- chocolate & cheese drips -->
+      <path d="M14 39.5v5.5a2.4 2.4 0 0 0 4.8 0V41" style="fill:url(#g-choc)" stroke="#3a1d0c"/>
+      <path d="M24 43v8a2.6 2.6 0 0 0 5.2 0v-6" fill="#fff1b8" stroke="#d9b85a"/>
+      <path d="M44 41.5v6a2.2 2.2 0 0 0 4.4 0v-6.8" style="fill:url(#g-choc)" stroke="#3a1d0c"/>
+    </symbol>
+
+    <symbol id="i-telur-art" viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="g-crisp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c55a"/><stop offset="1" stop-color="#d08a22"/></linearGradient>
+        <linearGradient id="g-sauce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0562e"/><stop offset="1" stop-color="#a92b1c"/></linearGradient>
+      </defs>
+      <ellipse cx="31" cy="56" rx="28" ry="4" fill="#000" fill-opacity=".12" stroke="none"/>
+      <!-- back piece -->
+      <path d="M22 24 40 16l18 7-18 8z" fill="#e7ad3c"/>
+      <path d="M22 24v7l18 8v-8z" fill="#c47d1c"/><path d="M58 23v7l-18 9v-8z" fill="#b06d15"/>
+      <!-- front piece with filling -->
+      <path d="M4 36 24 27l22 8-20 9z" style="fill:url(#g-crisp)"/>
+      <path d="M4 36v9l22 10V44z" fill="#c9851f"/><path d="M46 35v9L26 55V44z" fill="#b06d15"/>
+      <!-- cut face filling -->
+      <path d="M6 38.5 24 30.5l20 7.3-18 8z" fill="#f3d27a" stroke="none"/>
+      <g stroke="none">
+        <circle cx="14" cy="40" r="1.8" fill="#7a4a22"/><circle cx="19" cy="41.5" r="1.6" fill="#8a5426"/><circle cx="24" cy="38" r="1.7" fill="#7a4a22"/>
+        <circle cx="29" cy="40.5" r="1.6" fill="#8a5426"/><circle cx="34" cy="39" r="1.6" fill="#7a4a22"/><circle cx="17" cy="37.5" r="1.3" fill="#f7e7a8"/>
+        <circle cx="27" cy="35.5" r="1.2" fill="#f7e7a8"/><circle cx="22" cy="43.5" r="1.3" fill="#5f9a3a"/><circle cx="31" cy="43" r="1.2" fill="#5f9a3a"/>
+        <circle cx="12" cy="43" r="1.1" fill="#5f9a3a"/><circle cx="37" cy="41.5" r="1.2" fill="#f7e7a8"/>
+      </g>
+      <!-- crispy fold lines -->
+      <g stroke="#9c5f12" stroke-width="1.1" opacity=".7">
+        <path d="M8 46.5l18 8"/><path d="M30 49.5 42 44"/><path d="M26 33l16-7"/>
+      </g>
+      <!-- dipping bowl -->
+      <path d="M42 45h20a10 10 0 0 1-20 0z" style="fill:url(#g-sauce)"/>
+      <ellipse cx="52" cy="45" rx="10" ry="2.6" fill="#f08a4b" stroke="#6e1a10"/>
+      <g stroke="none"><circle cx="48" cy="45" r="1" fill="#ffe08a"/><circle cx="53" cy="45.6" r=".9" fill="#c8202a"/><circle cx="56" cy="44.6" r=".9" fill="#ffe08a"/></g>
+      <!-- acar pickle -->
+      <g stroke-width="1">
+        <path d="M40 57.5c2-3 5-3 7-1-2 2.6-5 3-7 1z" fill="#cfe3a0" stroke="#6f8f3a"/>
+        <path d="M48 59c2-2.6 4.6-2.6 6.4-.8-1.8 2.2-4.6 2.6-6.4.8z" fill="#f2a35a" stroke="#b5652a"/>
+        <ellipse cx="45" cy="60.5" rx="2.4" ry="1.3" fill="#b98ad6" stroke="#7a4f99" transform="rotate(-15 45 60.5)"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-dubai-art" viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="g-dchoc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3a1f"/><stop offset="1" stop-color="#3e200e"/></linearGradient>
+      </defs>
+      <ellipse cx="32" cy="55" rx="28" ry="4.5" fill="#000" fill-opacity=".12" stroke="none"/>
+      <!-- pancake body -->
+      <path d="M5 36v9c0 5 12 9 27 9s27-4 27-9v-9" fill="#d9961b"/>
+      <path d="M5 40c0 5 12 9 27 9s27-4 27-9" fill="none" stroke="#f6c55a" stroke-width="1.2" opacity=".7"/>
+      <g fill="#9c5f12" fill-opacity=".7" stroke="none"><circle cx="12" cy="42" r="1.2"/><circle cx="18" cy="45" r="1.1"/><circle cx="46" cy="45" r="1.1"/><circle cx="52" cy="42" r="1.2"/></g>
+      <ellipse cx="32" cy="36" rx="27" ry="11" fill="#e9a62a"/>
+      <ellipse cx="32" cy="35.5" rx="22" ry="8.5" style="fill:url(#g-dchoc)" stroke="#2e170a"/>
+      <!-- kunafa threads -->
+      <g stroke="#e8b85a" stroke-width="1.3" fill="none" opacity=".95">
+        <path d="M13 34c4-3 8 2 12-1s7 3 11 0 7 3 12-1"/>
+        <path d="M14 38c5 2 8-3 12 0s8-2 12 1 7-2 11 0"/>
+        <path d="M18 31c3 4 7-1 10 2s6-3 9 0 6-2 9 1"/>
+        <path d="M17 40c4-2 7 2 11 0s7 2 10 0 6 1 9-1"/>
+        <path d="M22 29c2 3 5 0 8 2s5-2 8 0"/>
+      </g>
+      <g stroke="#f7dc94" stroke-width="1" fill="none">
+        <path d="M16 36c3 1 5-2 8 0"/><path d="M34 38c3-2 6 1 9-1"/><path d="M26 32c3 1 5-1 8 0"/>
+      </g>
+      <!-- pistachios -->
+      <g stroke="#4b6215" stroke-width="1">
+        <ellipse cx="24" cy="35" rx="2.2" ry="3.4" fill="#9cc24a" transform="rotate(30 24 35)"/>
+        <ellipse cx="32" cy="37.5" rx="2.2" ry="3.4" fill="#8fb339" transform="rotate(-40 32 37.5)"/>
+        <ellipse cx="40" cy="34" rx="2.2" ry="3.4" fill="#a6cc55" transform="rotate(60 40 34)"/>
+        <ellipse cx="29" cy="32" rx="1.8" ry="2.8" fill="#9cc24a" transform="rotate(-10 29 32)"/>
+        <ellipse cx="37" cy="39" rx="1.8" ry="2.6" fill="#8fb339" transform="rotate(20 37 39)"/>
+      </g>
+      <!-- chocolate drip -->
+      <path d="M20 43.5v5a2.3 2.3 0 0 0 4.6 0v-4" style="fill:url(#g-dchoc)" stroke="#2e170a"/>
+      <!-- steam -->
+      <g stroke="#f2b632" stroke-width="1.8" fill="none" opacity=".9">
+        <path d="M24 18c-2.5-2.5 2.5-4.5 0-7.5"/><path d="M32 16c-2.5-2.5 2.5-4.5 0-7.5"/><path d="M40 18c-2.5-2.5 2.5-4.5 0-7.5"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-pan-art" viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="g-pan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4038"/><stop offset="1" stop-color="#231d19"/></linearGradient>
+      </defs>
+      <ellipse cx="29" cy="56" rx="25" ry="3.5" fill="#000" fill-opacity=".12" stroke="none"/>
+      <!-- handle -->
+      <path d="M48 36 61 28" stroke="#2a2320" stroke-width="5"/>
+      <path d="M48 36 61 28" stroke="#5a4d43" stroke-width="2"/>
+      <!-- pan body -->
+      <path d="M4 36v6c0 5 11 9 25 9s25-4 25-9v-6" style="fill:url(#g-pan)"/>
+      <ellipse cx="29" cy="36" rx="25" ry="9" fill="#3a312b"/>
+      <ellipse cx="29" cy="35.5" rx="20" ry="7" fill="#f2b632"/>
+      <ellipse cx="29" cy="35" rx="17" ry="5.6" fill="#ffd56b" stroke="none"/>
+      <g fill="#9c5f12" fill-opacity=".8" stroke="none">
+        <circle cx="20" cy="35" r="1.4"/><circle cx="26" cy="33" r="1.6"/><circle cx="33" cy="33.5" r="1.4"/><circle cx="38" cy="35.5" r="1.3"/>
+        <circle cx="23" cy="37.5" r="1.3"/><circle cx="29.5" cy="36.5" r="1.6"/><circle cx="35" cy="37.8" r="1.2"/>
+      </g>
+      <!-- butter pat -->
+      <path d="M40 31.5 45 29.5l4 1.6-5 2z" fill="#fff3b0" stroke="#d9b85a" stroke-width="1"/>
+      <!-- steam -->
+      <g stroke="#f2b632" stroke-width="2" fill="none">
+        <path d="M20 24c-3-3 3-5 0-8.5"/><path d="M29 22c-3-3 3-5 0-8.5"/><path d="M38 24c-3-3 3-5 0-8.5"/>
+      </g>
+    </symbol>
+
+    <symbol id="i-steam-art" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="57" rx="24" ry="3.5" fill="#000" fill-opacity=".12" stroke="none"/>
+      <path d="M8 42h48l-4 11H12z" fill="#d9961b"/>
+      <path d="M5 42h54" stroke="#2a2320" stroke-width="2.5"/>
+      <path d="M13 46h38" stroke="#f6c55a" stroke-width="1.4" opacity=".8"/>
+      <path d="M14 40 32 33l18 7-18 7z" fill="#ffd56b"/>
+      <g fill="#8a5512" fill-opacity=".75" stroke="none"><circle cx="27" cy="39.5" r="1.3"/><circle cx="32" cy="38" r="1.5"/><circle cx="37" cy="39.5" r="1.3"/><circle cx="32" cy="42" r="1.2"/></g>
+      <g stroke="#e0562e" stroke-width="2.2" fill="none">
+        <path d="M22 28c-3.5-3.5 3.5-6 0-10"/><path d="M32 27c-3.5-3.5 3.5-6 0-10.5"/><path d="M42 28c-3.5-3.5 3.5-6 0-10"/>
+      </g>
+    </symbol>
   </defs>
 </svg>
 
@@ -98,10 +248,15 @@
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
-    <picture class="hero-bg">
-      <source media="(min-width:760px)" srcset="assets/hero-wide.webp">
-      <img src="assets/hero-tall.webp" alt="Thick golden martabak manis with honeycomb pores, melting chocolate and cheese, beside crispy martabak telur" fetchpriority="high" width="750" height="1000">
-    </picture>
+    <svg class="hero-pattern" width="100%" height="100%" aria-hidden="true" focusable="false">
+      <defs><pattern id="honey" width="56" height="96" patternUnits="userSpaceOnUse">
+        <path d="M28 0 56 16v32L28 64 0 48V16z" fill="none" stroke="#f2b632" stroke-opacity=".18" stroke-width="1.2"/>
+        <path d="M28 64 56 80v32L28 128 0 112V80z" fill="none" stroke="#f2b632" stroke-opacity=".11" stroke-width="1.2"/>
+        <circle cx="28" cy="32" r="2.2" fill="#f2b632" fill-opacity=".22"/><circle cx="0" cy="80" r="1.6" fill="#f2b632" fill-opacity=".16"/><circle cx="56" cy="80" r="1.6" fill="#f2b632" fill-opacity=".16"/>
+      </pattern></defs>
+      <rect width="100%" height="100%" fill="url(#honey)"/>
+    </svg>
+    <div class="hero-wrap">
     <div class="hero-inner">
       <p class="eyebrow"><svg class="ic sm" aria-hidden="true" width="18" height="18"><use href="#i-pan"/></svg>Fresh off the pan · Christchurch, NZ</p>
       <h1 id="hero-title">Honeycomb-soft <span class="script">martabak</span>, made&nbsp;to&nbsp;order.</h1>
@@ -111,10 +266,19 @@
         <a class="btn ghost-light" id="igHero" target="_blank" rel="noopener"><svg class="ic sm line" aria-hidden="true" width="18" height="18"><use href="#i-ig"/></svg>Order on Instagram</a>
       </div>
       <ul class="trust">
-        <li><svg class="ic sm" aria-hidden="true" width="18" height="18"><use href="#i-steam"/></svg>Cooked fresh to order</li>
+        <li><svg class="ic sm" aria-hidden="true" width="18" height="18"><use href="#i-steam"/></svg>Pre-order 1 week ahead</li>
         <li><svg class="ic sm" aria-hidden="true" width="18" height="18"><use href="#i-manis"/></svg>Sweet &amp; savoury</li>
         <li><svg class="ic sm line" aria-hidden="true" width="18" height="18"><use href="#i-pin"/></svg>Christchurch, NZ</li>
       </ul>
+    </div>
+    <div class="hero-art">
+      <div class="logo-disc"><span class="logo-ring"></span><img src="assets/logo.jpg" width="959" height="960" alt="Daddy's Martabak logo — chef holding a plate of martabak"></div>
+      <ul class="logo-tags">
+        <li><svg class="ic sm" aria-hidden="true" width="18" height="18"><use href="#i-manis"/></svg>Martabak Manis</li>
+        <li><svg class="ic sm" aria-hidden="true" width="18" height="18"><use href="#i-telur"/></svg>Martabak Telur</li>
+        <li><svg class="ic sm" aria-hidden="true" width="18" height="18"><use href="#i-dubai"/></svg>Dubai Chocolate</li>
+      </ul>
+    </div>
     </div>
   </section>
 
@@ -147,7 +311,16 @@
         <p><strong>Martabak telur</strong> is its savoury cousin: a crisp golden pastry packed with egg, spiced beef and scallions, served with <em>acar</em> (sweet-sour cucumber pickle) and a dipping sauce.</p>
         <p>Follow <a id="igAbout" target="_blank" rel="noopener"></a> for new flavours and pop-ups.</p>
       </div>
-      <img class="about-img" src="assets/telur.webp" alt="Crispy square-cut martabak telur with dipping sauce and acar" loading="lazy" width="720" height="720">
+      <aside class="brand-card">
+        <img class="brand-card-logo" src="assets/logo-256.webp" width="256" height="256" alt="Daddy's Martabak logo" loading="lazy">
+        <p class="script">Daddy's Martabak</p>
+        <p class="brand-card-sub">Marketed by INDO TEMPEH</p>
+        <div class="brand-card-icons">
+          <span><svg class="ic" aria-hidden="true" width="32" height="32"><use href="#i-manis"/></svg>Manis</span>
+          <span><svg class="ic" aria-hidden="true" width="32" height="32"><use href="#i-telur"/></svg>Telur</span>
+          <span><svg class="ic" aria-hidden="true" width="32" height="32"><use href="#i-dubai"/></svg>Specials</span>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -176,13 +349,14 @@
   <div class="drawer-foot">
     <div class="total"><span>Estimated total</span><strong id="cartTotal">$0.00</strong></div>
     <label class="field">Your name <input id="custName" placeholder="Name" autocomplete="name"></label>
+    <label class="field">Preferred date (7+ days ahead) <span class="opt">optional</span> <input id="custDate" type="date"></label>
     <label class="field">Pickup / delivery notes <textarea id="custNote" rows="2" placeholder="Day, time, notes"></textarea></label>
     <button class="btn primary full" id="sendIG"><svg class="ic sm line" aria-hidden="true" width="18" height="18"><use href="#i-ig"/></svg>Send order on Instagram</button>
     <a class="btn outline full" id="sendWA" target="_blank" rel="noopener" hidden><svg class="ic sm line" aria-hidden="true" width="18" height="18"><use href="#i-wa"/></svg>Send on WhatsApp</a>
     <p class="note small" id="copyMsg" role="status"></p>
   </div>
 </aside>
-<script src="menu-data.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="menu-data.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
